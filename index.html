@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blox Fruit Service - ng.viettien8</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #0b0f1a; color: white; font-family: 'Inter', sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: zoomIn 0.3s ease-out; }
+        @keyframes zoomIn { from { opacity: 0; scale: 0.95; } to { opacity: 1; scale: 1; } }
+        
+        .glow-yellow { animation: glowPulse 2s infinite; border: 2px solid #eab308; }
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 5px rgba(234, 179, 8, 0.4); }
+            50% { box-shadow: 0 0 20px rgba(234, 179, 8, 0.7); }
+            100% { box-shadow: 0 0 5px rgba(234, 179, 8, 0.4); }
+        }
+        .btn-tab.active { background: #3b82f6; color: white; border-color: #3b82f6; }
+        .tiktok-gradient { background: linear-gradient(45deg, #ff0050, #00f2ea); }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-12">
+            <h1 class="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600 mb-2 uppercase">Dịch Vụ Blox Fruit</h1>
+            <div class="flex justify-center items-center gap-2 text-gray-400">
+                <span class="h-px w-8 bg-gray-600"></span>
+                <p class="uppercase tracking-widest text-sm font-bold text-blue-400">Admin: ng.viettien8</p>
+                <span class="h-px w-8 bg-gray-600"></span>
+            </div>
+        </header>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-10">
+            <button onclick="openTab('level')" class="btn-tab active px-6 py-2 bg-slate-800 rounded-lg font-bold border border-transparent transition">LEVEL</button>
+            <button onclick="openTab('currency')" class="btn-tab px-6 py-2 bg-slate-800 rounded-lg font-bold border border-transparent transition">BELI & FRAG</button>
+            <button onclick="openTab('items')" class="btn-tab px-6 py-2 bg-slate-800 rounded-lg font-bold border border-transparent transition">GET ITEMS</button>
+            <button onclick="openTab('race')" class="btn-tab px-6 py-2 bg-slate-800 rounded-lg font-bold border border-transparent transition">RACE</button>
+        </div>
+
+        <div id="level" class="tab-content active space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 flex justify-between items-center italic">
+                    <span>Level 1 - 700</span> <span class="text-blue-400 font-bold">20k</span>
+                </div>
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 flex justify-between items-center italic">
+                    <span>Level 700 - 1500</span> <span class="text-blue-400 font-bold">40k</span>
+                </div>
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 flex justify-between items-center italic">
+                    <span>Level 1500 - Max</span> <span class="text-blue-400 font-bold">50k</span>
+                </div>
+                <div class="glow-yellow bg-slate-900 p-5 rounded-xl flex justify-between items-center">
+                    <span class="font-black text-yellow-400 text-xl uppercase italic tracking-tighter">Combo 1 - Max Level</span>
+                    <span class="text-white bg-yellow-600 px-4 py-1 rounded-full font-bold">70k</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="items" class="tab-content">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-700">
+                    <h3 class="text-blue-400 font-bold mb-4 flex items-center"><i class="fas fa-khanda mr-2"></i> KIẾM (SWORDS)</h3>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between"><span>Cursed Dual Katana (CDK)</span> <span class="text-yellow-400 font-bold">60k</span></li>
+                        <li class="flex justify-between"><span>Shark Anchor</span> <span class="text-yellow-400 font-bold">40k</span></li>
+                        <li class="flex justify-between"><span>Tushita / Yama</span> <span class="text-yellow-400 font-bold">20k</span></li>
+                        <li class="flex justify-between"><span>Hallow Scythe</span> <span class="text-yellow-400 font-bold">30k</span></li>
+                    </ul>
+                </div>
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-700">
+                    <h3 class="text-purple-400 font-bold mb-4 flex items-center"><i class="fas fa-fist-raised mr-2"></i> MELEE & GUN</h3>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between"><span>Godhuman</span> <span class="text-yellow-400 font-bold">50k</span></li>
+                        <li class="flex justify-between"><span>Superhuman</span> <span class="text-yellow-400 font-bold">20k</span></li>
+                        <li class="flex justify-between"><span>Soul Guitar</span> <span class="text-yellow-400 font-bold">40k</span></li>
+                        <li class="flex justify-between"><span>Cày Mastery (600)</span> <span class="text-yellow-400 font-bold">20k</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="currency" class="tab-content grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-3 bg-slate-900 p-5 rounded-xl border border-slate-700">
+                <h3 class="text-green-500 font-bold italic mb-4 uppercase text-center">💰 Beli</h3>
+                <div class="flex justify-between text-sm py-1"><span>10.000.000 Beli</span> <span class="text-green-400 font-bold">10k</span></div>
+                <div class="flex justify-between text-sm py-1 border-t border-slate-800"><span>20.000.000 Beli</span> <span class="text-green-400 font-bold">20k</span></div>
+                <div class="flex justify-between text-lg py-1 border-t border-slate-800 font-black"><span>50.000.000 Beli</span> <span class="text-green-400">50k</span></div>
+            </div>
+            <div class="space-y-3 bg-slate-900 p-5 rounded-xl border border-slate-700">
+                <h3 class="text-pink-500 font-bold italic mb-4 uppercase text-center">✨ Fragments</h3>
+                <div class="flex justify-between text-sm py-1"><span>10k Frags</span> <span class="text-pink-400 font-bold">20k</span></div>
+                <div class="flex justify-between text-sm py-1 border-t border-slate-800"><span>20k Frags</span> <span class="text-pink-400 font-bold">40k</span></div>
+                <div class="flex justify-between text-sm py-1 border-t border-slate-800"><span>50k Frags</span> <span class="text-pink-400 font-bold">100k</span></div>
+                <div class="flex justify-between text-lg py-1 border-t border-slate-800 font-black"><span>100k Frags</span> <span class="text-pink-400">200k</span></div>
+            </div>
+        </div>
+
+        <div id="race" class="tab-content">
+            <div class="bg-slate-900 p-8 rounded-2xl border border-slate-700">
+                <div class="mb-6">
+                    <h4 class="text-gray-400 text-xs font-bold mb-3 uppercase tracking-widest">Tộc thường (Human, Mink, Fish, Sky)</h4>
+                    <div class="flex justify-between items-center bg-slate-800 p-5 rounded-xl border border-blue-500/30">
+                        <span class="text-xl font-bold italic">Full V1 ⮕ V3</span>
+                        <span class="text-blue-400 font-black text-2xl">20k</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 border-t border-slate-800 pt-6">
+                    <div class="flex justify-between bg-slate-800/50 p-4 rounded-lg"><span>Get Ghoul</span><span class="font-bold text-pink-400">20k</span></div>
+                    <div class="flex justify-between bg-slate-800/50 p-4 rounded-lg"><span>Get Cyborg</span><span class="font-bold text-pink-400">20k-40k</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-16 text-center">
+            <p class="mb-4 text-gray-400 italic">Nhấn vào bên dưới để nhắn tin qua TikTok</p>
+            <a href="https://www.tiktok.com/@ng.viettien8" target="_blank" class="inline-flex items-center gap-3 tiktok-gradient text-white font-black px-12 py-4 rounded-full text-xl shadow-2xl transition transform hover:scale-105 active:scale-95">
+                <i class="fab fa-tiktok text-2xl"></i> LIÊN HỆ NGAY
+            </a>
+            <div class="mt-6 flex justify-center gap-6 text-gray-500 text-xs uppercase tracking-widest">
+                <span>ATM / MOMO</span>
+                <span>THẺ CÀO (CK)</span>
+                <span>UY TÍN 100%</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            let i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("btn-tab");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+                tablinks[i].classList.add("bg-slate-800");
+            }
+            document.getElementById(tabName).classList.add("active");
+            event.currentTarget.classList.add("active");
+            event.currentTarget.classList.remove("bg-slate-800");
+        }
+    </script>
+</body>
+              </html>
+              
